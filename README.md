@@ -2,8 +2,7 @@
 
 ### Data Analyst | Turning raw data into clear decisions
 
-[![LinkedIn](www.linkedin.com/in/shreyoshi-biswas-9249a4384)
-
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/shreyoshi-biswas-9249a4384)
 ---
 
 ## About me
