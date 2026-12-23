@@ -1,30 +1,30 @@
-<img width="100%" alt="Shreyoshi Biswas, data analyst" src="https://capsule-render.vercel.app/api?type=waving&color=0:2B1A17,50:6F4436,100:B98270&height=230&section=header&text=SHREYOSHI%20BISWAS&fontColor=F7EBDD&fontSize=46&fontAlignY=36&animation=fadeIn&desc=data%20analyst%20%E2%80%A2%20plot%20twist%20finder&descAlignY=58&descSize=18" />
+Extensions allow extending the debugger without modifying the debugger code. This is implemented with explicit namespace
+packages.
 
-<div align="center">
+To implement your own extension:
 
-![Typing](https://readme-typing-svg.demolab.com?font=Playfair+Display&size=26&pause=900&color=C98B7D&center=true&vCenter=true&width=600&lines=the+data+was+messy.;so+I+took+it+personally.;SQL+%7C+Python+%7C+Power+BI;clean+insights.+zero+chaos.)
+1. Ensure that the root folder of your extension is in sys.path (add it to PYTHONPATH) 
+2. Ensure that your module follows the directory structure below
+3. The ``__init__.py`` files inside the pydevd_plugin and extension folder must contain the preamble below,
+and nothing else.
+Preamble: 
+```python
+try:
+    __import__('pkg_resources').declare_namespace(__name__)
+except ImportError:
+    import pkgutil
+    __path__ = pkgutil.extend_path(__path__, __name__)
+```
+4. Your plugin name inside the extensions folder must start with `"pydevd_plugin"`
+5. Implement one or more of the abstract base classes defined in `_pydevd_bundle.pydevd_extension_api`. This can be done
+by either inheriting from them or registering with the abstract base class.
 
-[![LinkedIn](https://img.shields.io/badge/LET'S_CONNECT-A65D57?style=for-the-badge)](https://www.linkedin.com/in/shreyoshi-biswas-9249a4384)
-
-### 🤎 THE LORE
-
-I read between the rows.<br>
-Messy data in, clear decisions out.<br>
-Open to Data Analyst roles.
-
-### ☕ THE TOOLKIT
-
-![SQL](https://img.shields.io/badge/SQL-6F4436?style=for-the-badge&logo=mysql&logoColor=white)
-![Python](https://img.shields.io/badge/PYTHON-6F4436?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/PANDAS-6F4436?style=for-the-badge&logo=pandas&logoColor=white)
-![Excel](https://img.shields.io/badge/EXCEL-6F4436?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/POWER_BI-6F4436?style=for-the-badge)
-![Tableau](https://img.shields.io/badge/TABLEAU-6F4436?style=for-the-badge)
-
-### 🎬 NEXT EPISODE
-
-Portfolio loading...
-
-</div>
-
-<img width="100%" alt="to be continued" src="https://capsule-render.vercel.app/api?type=waving&color=0:B98270,50:6F4436,100:2B1A17&height=140&section=footer&text=to%20be%20continued...&fontColor=F7EBDD&fontSize=26&animation=twinkling" />
+* Directory structure:
+```
+|--  root_directory-> must be on python path
+|    |-- pydevd_plugins
+|    |   |-- __init__.py -> must contain preamble
+|    |   |-- extensions
+|    |   |   |-- __init__.py -> must contain preamble
+|    |   |   |-- pydevd_plugin_plugin_name.py
+```
