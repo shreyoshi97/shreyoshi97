@@ -1,30 +1,28 @@
-Extensions allow extending the debugger without modifying the debugger code. This is implemented with explicit namespace
-packages.
+<img width="100%" src="hero.svg" alt="Shreyoshi Biswas, Data Analyst" />
 
-To implement your own extension:
+<div align="center">
 
-1. Ensure that the root folder of your extension is in sys.path (add it to PYTHONPATH) 
-2. Ensure that your module follows the directory structure below
-3. The ``__init__.py`` files inside the pydevd_plugin and extension folder must contain the preamble below,
-and nothing else.
-Preamble: 
-```python
-try:
-    __import__('pkg_resources').declare_namespace(__name__)
-except ImportError:
-    import pkgutil
-    __path__ = pkgutil.extend_path(__path__, __name__)
-```
-4. Your plugin name inside the extensions folder must start with `"pydevd_plugin"`
-5. Implement one or more of the abstract base classes defined in `_pydevd_bundle.pydevd_extension_api`. This can be done
-by either inheriting from them or registering with the abstract base class.
+[![LinkedIn](https://img.shields.io/badge/LET'S_CONNECT-701A3D?style=for-the-badge)](https://www.linkedin.com/in/shreyoshi-biswas-9249a4384)
 
-* Directory structure:
-```
-|--  root_directory-> must be on python path
-|    |-- pydevd_plugins
-|    |   |-- __init__.py -> must contain preamble
-|    |   |-- extensions
-|    |   |   |-- __init__.py -> must contain preamble
-|    |   |   |-- pydevd_plugin_plugin_name.py
-```
+### The lore
+
+I read between the rows.<br>
+Messy data in, clear decisions out.<br>
+Open to Data Analyst roles.
+
+### The toolkit
+
+![SQL](https://img.shields.io/badge/SQL-451126?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-451126?style=for-the-badge)
+![Pandas](https://img.shields.io/badge/Pandas-451126?style=for-the-badge)
+![Excel](https://img.shields.io/badge/Excel-451126?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power_BI-451126?style=for-the-badge)
+![Tableau](https://img.shields.io/badge/Tableau-451126?style=for-the-badge)
+
+### Next episode
+
+Portfolio loading...
+
+</div>
+
+<img width="100%" src="footer.svg" alt="To be continued" />
